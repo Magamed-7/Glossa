@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+*.log
+staticfiles/
+Backend/.env
+Backend/.env.local
+
+# Секреты — НИКОГДА не пушить
+.env.prod
+.env
+*.env
+
+# Node
+node_modules/
+.next/
+Frontend/.env.local
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Docker volumes (локальные)
+redis_data/

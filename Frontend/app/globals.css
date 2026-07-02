@@ -1,0 +1,439 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  /* v1 luxury: Cormorant Garamond body, Playfair Display headings */
+  --font-sans: var(--font-cormorant), 'Georgia', serif;
+  --font-display: var(--font-playfair), 'Georgia', serif;
+  --font-mono: ui-monospace, 'Cascadia Code', monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-gold: var(--gold);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Deep near-black background with a faint warm blue undertone */
+  --background: oklch(0.07 0.008 265);
+  --foreground: oklch(0.95 0.010 82);
+
+  --card: oklch(0.10 0.008 265);
+  --card-foreground: oklch(0.95 0.010 82);
+
+  --popover: oklch(0.10 0.008 265);
+  --popover-foreground: oklch(0.95 0.010 82);
+
+  /* Primary = warm parchment/champagne */
+  --primary: oklch(0.93 0.022 82);
+  --primary-foreground: oklch(0.07 0.008 265);
+
+  --secondary: oklch(0.14 0.008 265);
+  --secondary-foreground: oklch(0.84 0.010 82);
+
+  --muted: oklch(0.12 0.007 265);
+  --muted-foreground: oklch(0.50 0.012 82);
+
+  /* Gold/amber accent — the signature luxury color */
+  --accent: oklch(0.72 0.12 65);
+  --accent-foreground: oklch(0.07 0.008 265);
+  --gold: oklch(0.72 0.12 65);
+
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 10%);
+  --ring: oklch(0.72 0.12 65);
+
+  --destructive: oklch(0.65 0.20 22);
+  --radius: 0.4rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+/* ─────────────────────────────────────────
+   ANIMATIONS
+───────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Page transition fade */
+@keyframes page-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered card entrance */
+@keyframes card-enter {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Card hover lift */
+@keyframes card-hover-lift {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-6px); }
+}
+
+/* Subtle pulse for loading states */
+@keyframes subtle-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+/* Brand intro: letters drop in with 3-D rotateX spin */
+@keyframes letter-drop {
+  0% {
+    transform: rotateX(90deg) translateY(-40px);
+    opacity: 0;
+  }
+  100% {
+    transform: rotateX(0deg) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+@keyframes slide-in {
+  from { transform: scale(1.06); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
+
+/* Sun-burst flash: white-hot core blooms outward like a solar flare */
+@keyframes sun-burst {
+  0%   { opacity: 0;    transform: scale(0.6);  }
+  15%  { opacity: 1;    transform: scale(1);    }
+  50%  { opacity: 0.85; transform: scale(1.08); }
+  100% { opacity: 0;    transform: scale(1.2);  }
+}
+
+/* Moving RGB edge strips — gradient travels along the strip */
+@keyframes rgb-edge-move {
+  0%   { background-position: 0% 50%;   }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%;   }
+}
+
+/* Vertical RGB edge strip variant (used by auth layout left/right edges) */
+@keyframes rgb-edge-move-v {
+  0%   { background-position: 50% 0%;   }
+  50%  { background-position: 50% 100%; }
+  100% { background-position: 50% 0%;   }
+}
+
+/* Button fire glow: warm amber-orange pulsing flame */
+@keyframes fire-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px  2px  #c8860088,
+      0 0 20px 6px  #b8730055,
+      0 0 40px 12px #a0600022;
+  }
+  50% {
+    box-shadow:
+      0 0 16px 6px  #c88600cc,
+      0 0 36px 14px #b8730077,
+      0 0 70px 24px #a0600044;
+  }
+}
+
+/* Outline button: cool gold shimmer */
+@keyframes gold-shimmer-glow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px  2px  oklch(0.72 0.12 65 / 0.45),
+      0 0 20px 6px  oklch(0.72 0.12 65 / 0.25),
+      0 0 40px 12px oklch(0.72 0.12 65 / 0.10);
+  }
+  50% {
+    box-shadow:
+      0 0 16px 6px  oklch(0.72 0.12 65 / 0.70),
+      0 0 36px 14px oklch(0.72 0.12 65 / 0.40),
+      0 0 70px 24px oklch(0.72 0.12 65 / 0.20);
+  }
+}
+
+/* Auth form input focus glow */
+@keyframes input-glow {
+  0%, 100% { box-shadow: 0 0 0 1px oklch(0.72 0.12 65 / 0.40); }
+  50%       { box-shadow: 0 0 0 2px oklch(0.72 0.12 65 / 0.65), 0 0 16px oklch(0.72 0.12 65 / 0.18); }
+}
+
+/* Code digit bounce — used on verify-email */
+@keyframes digit-pop {
+  0%   { transform: scale(1);    }
+  40%  { transform: scale(1.12); }
+  100% { transform: scale(1);    }
+}
+
+/* ─── CTA button golden wipe transition ─── */
+@keyframes golden-sweep {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes golden-fade {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ─── Scroll reveal animations ─── */
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes reveal-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes reveal-scale {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes text-reveal {
+  from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
+  to   { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes image-reveal {
+  from { opacity: 0; transform: scale(1.08); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+/* Scroll reveal utility classes */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for children */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.1s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.3s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.revealed > *:nth-child(5) { transition-delay: 0.4s; opacity: 1; transform: translateY(0); }
+.reveal-stagger.revealed > *:nth-child(6) { transition-delay: 0.5s; opacity: 1; transform: translateY(0); }
+
+/* Text blur reveal */
+.text-reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(4px);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.text-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Image slow zoom reveal */
+.image-reveal {
+  opacity: 0;
+  transform: scale(1.08);
+  transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-reveal.revealed {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ─── Auth split layout mobile ─── */
+@media (max-width: 768px) {
+  .auth-split-grid {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+  }
+}
+
+/* ─── Learning page animations ───────────────────────────────────────── */
+
+/* Streak card glow pulse */
+@keyframes glow-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px oklch(0.72 0.12 65 / 0.15), 0 0 24px oklch(0.72 0.12 65 / 0.08);
+  }
+  50% {
+    box-shadow: 0 0 16px oklch(0.72 0.12 65 / 0.30), 0 0 48px oklch(0.72 0.12 65 / 0.15);
+  }
+}
+
+/* Flame icon pulse */
+@keyframes flame-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.12); filter: brightness(1.2); }
+}
+
+/* Floating levitation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Shimmer loading effect */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Progress bar fill animation */
+@keyframes progress-fill {
+  from { width: 0; }
+}
+
+/* Card stagger entrance from left */
+@keyframes slide-in-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Card stagger entrance from right */
+@keyframes slide-in-right {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Scale pop for celebrations */
+@keyframes scale-pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Confetti particle */
+@keyframes confetti-fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+}
+
+/* Badge glow for completed items */
+@keyframes badge-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px oklch(0.72 0.12 65 / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 12px oklch(0.72 0.12 65 / 0.5), 0 0 24px oklch(0.72 0.12 65 / 0.2);
+  }
+}
+
+/* Flip card 3D */
+@keyframes flip-to-front {
+  from { transform: rotateY(180deg); }
+  to   { transform: rotateY(0deg); }
+}
+
+@keyframes flip-to-back {
+  from { transform: rotateY(0deg); }
+  to   { transform: rotateY(180deg); }
+}
+
+/* XP gain float up */
+@keyframes xp-float {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+}
+
+/* Battle ready pulse */
+@keyframes battle-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 oklch(0.72 0.12 65 / 0.4); }
+  50% { box-shadow: 0 0 0 8px oklch(0.72 0.12 65 / 0); }
+}
+
+/* Score counter roll */
+@keyframes score-roll {
+  from { transform: translateY(100%); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+/* Win celebration burst */
+@keyframes win-burst {
+  0% { transform: scale(0); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.8; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+/* Subtle breathing glow for cards */
+@keyframes breathe {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Spinner for loading */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
