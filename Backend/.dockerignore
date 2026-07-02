@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.venv/
+venv/
+env/
+
+# Django
+db.sqlite3
+*.log
+staticfiles/
+
+# Dev files
+.env
+.env.local
+schema*.json
+schema*.yaml
+schema*.yml
+
+# Git
+.git/
+.gitignore
+
+# Misc
+*.md
+README*
+steps/
